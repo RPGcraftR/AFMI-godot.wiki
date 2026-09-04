@@ -52,7 +52,7 @@ The import option `AzgaarMap` in Godot import dock. When opening a `*.json` file
 - **Render Images:** (Default = false)
     Whether to render `png` image maps of `biomes`, `states`, `provinces`, `rivers` and `burgs` and save them.
 
-    > [!INFO]
+    > [!NOTE]
     > **Image Formats:** Rendered `biomes`, `states`, `provinces` images will be in format `Image.FORMAT_RGBF`.
     > `rivers` and `burgs` images will be in format `Image.FORMAT_R8`.
 
@@ -76,7 +76,7 @@ Values in the resource are **NOT** designed to be changed after creation. Althou
 - **Biomes, Cultures, Religions, States, Burgs, Provinces, Rivers, Features Arrays:** 
 	These arrays contain `Dictionaries` of metadata about different types of `biomes`, `cultures`, `religions`, `states`, `burgs`, `provinces` and `rivers`. Length of each array depends of how many different types of each property are there in the map. 
 
->[!INFO]
+>[!NOTE]
 > For memory saving, it's possible to manually clear some of these arrays if it's abosultely certain that relevant `*_at_pixel` and `*_by_id` methods will **NOT** be called. However, this is highly discouraged as the gain is at most a few kilobytes in exchange for unexpected behavior.
 
 ---
@@ -91,7 +91,7 @@ Values in the resource are **NOT** designed to be changed after creation. Althou
 > [!IMPORTANT]
 > Due to the way Azgaar Maps are exported, the coordinate system origin is at top left corner. Since the map is imported as-is the coordinate system remains the same when retrieving values. All pixel coordinates always originate from top left corner of the map.
 
->[!INFO]
+>[!NOTE]
 > `Dictionary` types returned by such returning functions are 1:1 replicas of the ones found in `[pack]` section of the JSON file with only difference being having hex code color strings converted to Godot native `Color` types. Allowing direct use of `[color]` property.
 
 The AzgaarMap resource provides methods to,
