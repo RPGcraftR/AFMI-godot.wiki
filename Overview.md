@@ -92,7 +92,7 @@ Values in the resource are **NOT** designed to be changed after creation. Althou
 > Due to the way Azgaar Maps are exported, the coordinate system origin is at top left corner. Since the map is imported as-is the coordinate system remains the same when retrieving values. All pixel coordinates always originate from top left corner of the map.
 
 >[!INFO]
->`Dictionary` types returned by such returning functions are 1:1 replicas of the ones found in `[pack]` section of the JSON file with only difference being having hex code color strings converted to Godot native `Color` types. Allowing direct use of `[color]` property.
+> `Dictionary` types returned by such returning functions are 1:1 replicas of the ones found in `[pack]` section of the JSON file with only difference being having hex code color strings converted to Godot native `Color` types. Allowing direct use of `[color]` property.
 
 The AzgaarMap resource provides methods to,
 
