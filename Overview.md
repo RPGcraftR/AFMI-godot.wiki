@@ -52,9 +52,11 @@ The import option `AzgaarMap` in Godot import dock. When opening a `*.json` file
 - **Render Images:** (Default = false)
 	Whether to render `png` image maps of `biomes`, `states`,`provinces`,`rivers` and `burgs` and save them.
 
+
 >[!INFO]
->**Image Formats:** Rendered `biomes` , `states`,`provinces` images will be in format `Image.FORMAT_RGBF`.
->`rivers` and `burgs` images will be in format `Image.FORMAT_R8`.
+> **Image Formats:** Rendered `biomes` , `states`,`provinces` images will be in format `Image.FORMAT_RGBF`.
+> `rivers` and `burgs` images will be in format `Image.FORMAT_R8`.
+
 
 - **Image save path:** (Default = "")
 	A directory path indicating where to export images. Effective only when `Render Images` is set to `true`. 
@@ -78,7 +80,7 @@ Values in the resource are **NOT** designed to be changed after creation. Althou
 	These arrays contain `Dictionaries` of metadata about different types of `biomes`, `cultures`, `religions`, `states`, `burgs`, `provinces` and `rivers`. Length of each array depends of how many different types of each property are there in the map. 
 
 >[!INFO]
->For memory saving, it's possible to manually clear some of these arrays if it's abosultely certain that relevant `*_at_pixel` and `*_by_id` methods will **NOT** be called. However, this is highly discouraged as the gain is at most a few kilobytes in exchange for unexpected behavior.
+> For memory saving, it's possible to manually clear some of these arrays if it's abosultely certain that relevant `*_at_pixel` and `*_by_id` methods will **NOT** be called. However, this is highly discouraged as the gain is at most a few kilobytes in exchange for unexpected behavior.
 
 ---
 # Reading Values
