@@ -8,15 +8,16 @@ This is an overview of AFMI-Godot plugin to import Azgaar's FMG maps into Godot.
 	- Religion
 	- State
 	- Height
-	>[!IMPORTANT]
-	>**Bit Packed Values:** These properties are stored in a single `PackedInt32Array` to reduce memory usage. As such, `biome` count is limited to 16, `culture`,`religion`,`state` counts are limited to 128.  `height` value is unaffected as it's always mapped to [0,100]. See `_pack_bits` referece for technical details.
+>[!IMPORTANT]
+>**Bit Packed Values:** These properties are stored in a single `PackedInt32Array` to reduce memory usage. As such, `biome` count is limited to 16, `culture`,`religion`,`state` counts are limited to 128.  `height` value is unaffected as it's always mapped to [0,100]. See `_pack_bits` referece for technical details.
+
 - **Extensive Properties** (Properties that need to be enabled in importer settings as necessary)
 	- Burgs
 	- Provinces
 	- Rivers
 	- Features
-	>[!CAUTION]
-	> **Extensive Properties:** These properties are each stored in their own `PackedInt32Array` (because there is no upper limit to these values) as opposed to a single bit-packed `PackedInt32Array` used by default properties. Because of that, enabling one of these arrays will consume an amount of memory equal to all default properties combined.
+>[!CAUTION]
+> **Extensive Properties:** These properties are each stored in their own `PackedInt32Array` (because there is no upper limit to these values) as opposed to a single bit-packed `PackedInt32Array` used by default properties. Because of that, enabling one of these arrays will consume an amount of memory equal to all default properties combined.
 
 >[!IMPORTANT]
 >**Supported Export Types:** This plugin only supports `Full JSON` exports exported directly from Azgaar's Fantasy Map Generator. `Grid Cells`,`Pack Cells` and `Minimal JSON` exports from the exporter and direct `*.map` files are **NOT** supported.
@@ -32,7 +33,7 @@ This plugin is implemented in two parts.
 
 The import option `AzgaarMap` in Godot import dock. When opening a `*.json` file, you should see the following screen in the import dock.
 
-![Godot import dock for a JSON file after enabling AFMI-Godot plugin](/docs/img/import-dock.png)
+![Godot import dock for a JSON file after enabling AFMI-Godot plugin](https://github.com/RPGcraftR/AFMI-godot/wiki/img/import-dock.png)
 
 #### Import Options
 
@@ -50,9 +51,9 @@ The import option `AzgaarMap` in Godot import dock. When opening a `*.json` file
 	Whether to save `Features` information in map resource. Required if you need to use  `feature_at_pixel`, `feature_id_at_cell`, `feature_by_id` methods.
 - **Render Images:** (Default = false)
 	Whether to render `png` image maps of `biomes`, `states`,`provinces`,`rivers` and `burgs` and save them.
-	>[!INFO]
-	>**Image Formats:** Rendered `biomes` , `states`,`provinces` images will be in format `Image.FORMAT_RGBF`.
-	>`rivers` and `burgs` images will be in format `Image.FORMAT_R8`.
+>[!INFO]
+>**Image Formats:** Rendered `biomes` , `states`,`provinces` images will be in format `Image.FORMAT_RGBF`.
+>`rivers` and `burgs` images will be in format `Image.FORMAT_R8`.
 	
 - ** Image save path:** (Default = "")
 	A directory path indicating where to export images. Effective only when `Render Images` is set to `true`. 
@@ -64,7 +65,7 @@ The custom resource `AzgaarMap`. Saves all map related data and provides methods
 
 Values in the resource are **NOT** designed to be changed after creation. Although there is nothing preventing a script from modifying data arrays, it's strongly discouraged.
 
-![AzgaarMap resource attached to a script in the inspector](/docs/img/azgaarmap-resource.png)
+![AzgaarMap resource attached to a script in the inspector](https://github.com/RPGcraftR/AFMI-godot/wiki/img/azgaarmap-resource.png)
 
 ### Export Variables
 
@@ -74,15 +75,15 @@ Values in the resource are **NOT** designed to be changed after creation. Althou
 - **Burgs Array,Provinces Array,Rivers Array,Features Array:** `PackedInt32Array`s of size equal to the number of cells in map. Holds a single 32 bit integer per cell per array. Each array contains info about which cell has which property.
 - **Biomes, Cultures, Religions, States, Burgs, Provinces, Rivers, Features Arrays:** 
 	These arrays contain `Dictionaries` of metadata about different types of `biomes`, `cultures`, `religions`, `states`, `burgs`, `provinces` and `rivers`. Length of each array depends of how many different types of each property are there in the map. 
-	>[!INFO]
-	>For memory saving, it's possible to manually clear some of these arrays if it's abosultely certain that relevant `*_at_pixel` and `*_by_id` methods will **NOT** be called. However, this is highly discouraged as the gain is at most a few kilobytes in exchange for unexpected behavior.
+>[!INFO]
+>For memory saving, it's possible to manually clear some of these arrays if it's abosultely certain that relevant `*_at_pixel` and `*_by_id` methods will **NOT** be called. However, this is highly discouraged as the gain is at most a few kilobytes in exchange for unexpected behavior.
 	
 ---
 # Reading Values
 
 <p float="left">
-  <img src="/docs/img/azgaar-web-editor-map.png" width="49%" />
-  <img src="/docs/img/godot-editor-map.png" width="49%" />
+  <img src="https://github.com/RPGcraftR/AFMI-godot/wiki/img/azgaar-web-editor-map.png" width="49%" />
+  <img src="https://github.com/RPGcraftR/AFMI-godot/wiki/img/godot-editor-map.png" width="49%" />
 </p>
 
 
@@ -90,7 +91,7 @@ Values in the resource are **NOT** designed to be changed after creation. Althou
 > Due to the way Azgaar Maps are exported, the coordinate system origin is at top left corner. Since the map is imported as-is the coordinate system remains the same when retrieving values. All pixel coordinates always originate from top left corner of the map.
 
 >[!INFO]
-	>`Dictionary` types returned by such returning functions are 1:1 replicas of the ones found in `[pack]` section of the JSON file with only difference being having hex code color strings converted to Godot native `Color` types. Allowing direct use of `[color]` property.
+>`Dictionary` types returned by such returning functions are 1:1 replicas of the ones found in `[pack]` section of the JSON file with only difference being having hex code color strings converted to Godot native `Color` types. Allowing direct use of `[color]` property.
 
 The AzgaarMap resource provides methods to,
 
