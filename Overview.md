@@ -48,19 +48,16 @@ The import option `AzgaarMap` in Godot import dock. When opening a `*.json` file
 - **Rivers:** (Default = false)
 	Whether to save `Rivers` information in map resource. Required if you need to use  `river_at_pixel`, `river_id_at_cell`, `river_by_id` methods.
 - **Features:** (Default = false)
-	Whether to save `Features` information in map resource. Required if you need to use  `feature_at_pixel`, `feature_id_at_cell`, `feature_by_id` methods.
+    Whether to save `Features` information in map resource. Required if you need to use `feature_at_pixel`, `feature_id_at_cell`, `feature_by_id` methods.
 - **Render Images:** (Default = false)
-	Whether to render `png` image maps of `biomes`, `states`,`provinces`,`rivers` and `burgs` and save them.
+    Whether to render `png` image maps of `biomes`, `states`, `provinces`, `rivers` and `burgs` and save them.
 
-
->[!INFO]
-> **Image Formats:** Rendered `biomes` , `states`,`provinces` images will be in format `Image.FORMAT_RGBF`.
-> `rivers` and `burgs` images will be in format `Image.FORMAT_R8`.
-
+    > [!INFO]
+    > **Image Formats:** Rendered `biomes`, `states`, `provinces` images will be in format `Image.FORMAT_RGBF`.
+    > `rivers` and `burgs` images will be in format `Image.FORMAT_R8`.
 
 - **Image save path:** (Default = "")
-	A directory path indicating where to export images. Effective only when `Render Images` is set to `true`. 
-
+    A directory path indicating where to export images. Effective only when `Render Images` is set to `true`.
 ---
 ## 2)AzgaarMap resource
 
