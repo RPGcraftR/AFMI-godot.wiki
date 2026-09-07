@@ -2,6 +2,9 @@
 
 This is a complete function reference for the `AzgaarMap` resource.
 
+>[!NOTE]
+>**Fail-safe dictionaries:** fail-safe dictionaries are returned in some cases where the given cell (or pixel) does not have the asked property assigned but the cell itself exists (For example, calling `river_at_pixel` on a land cell.). In such cases fail-safe dictionary `{"name" : false,"color":"#000000"}` will be returned. You can check the "name" property of the returned Dictionary to check if the cell is 
+has the asked value assigned.
 ---
 
 ## Convenience Functions
@@ -48,7 +51,7 @@ Retrieves the burg dictionary corresponding to a specific pixel coordinate.
 * **Parameters:**
   * `pixel`: `Vector2i` - The pixel coordinate on the map.
 * **Return:**
-  * `Dictionary` - The burg details dictionary, or an empty dictionary if out of bounds.
+  * `Dictionary` - The burg details dictionary, or a fail-safe dictionary if unassigned or an empty dictionary if out of bounds.
 
 ### `Dictionary province_at_pixel(pixel: Vector2i)`
 Retrieves the province dictionary corresponding to a specific pixel coordinate.
@@ -56,7 +59,7 @@ Retrieves the province dictionary corresponding to a specific pixel coordinate.
 * **Parameters:**
   * `pixel`: `Vector2i` - The pixel coordinate on the map.
 * **Return:**
-  * `Dictionary` - The province details dictionary, or an empty dictionary if out of bounds.
+  * `Dictionary` - The province details dictionary, or a fail-safe dictionary if unassigned or an empty dictionary if out of bounds.
 
 ### `Dictionary river_at_pixel(pixel: Vector2i)`
 Retrieves the river dictionary corresponding to a specific pixel coordinate.
@@ -64,7 +67,7 @@ Retrieves the river dictionary corresponding to a specific pixel coordinate.
 * **Parameters:**
   * `pixel`: `Vector2i` - The pixel coordinate on the map.
 * **Return:**
-  * `Dictionary` - The river details dictionary, or an empty dictionary if out of bounds.
+  * `Dictionary` - The river details dictionary, or a fail-safe dictionary if unassigned or an empty dictionary if out of bounds.
 
 ### `Dictionary feature_at_pixel(pixel: Vector2i)`
 Retrieves the feature dictionary corresponding to a specific pixel coordinate.
@@ -202,7 +205,7 @@ Retrieves the full burg details dictionary by its ID.
 * **Parameters:**
   * `id`: `int` - The burg ID.
 * **Return:**
-  * `Dictionary` - The burg details, or `{}` if invalid.
+  * `Dictionary` - The burg details, or a fail-safe dictionary if unassigned or an empty dictionary if out of bounds.
 
 ### `int province_id_at_cell(cell_id: int)`
 Gets the province ID for a specific cell.
@@ -218,7 +221,7 @@ Retrieves the full province details dictionary by its ID.
 * **Parameters:**
   * `id`: `int` - The ID of the cell.
 * **Return:**
-  * `Dictionary` - The province details, or `{}` if invalid.
+  * `Dictionary` - The province details, or a fail-safe dictionary if unassigned or an empty dictionary if out of bounds.
 
 ### `int river_id_at_cell(cell_id: int)`
 Gets the river ID for a specific cell.
@@ -234,7 +237,7 @@ Retrieves the full river details dictionary by its ID.
 * **Parameters:**
   * `id`: `int` - The river ID.
 * **Return:**
-  * `Dictionary` - The river details, or `{}` if invalid.
+  * `Dictionary` - The river details, or a fail-safe dictionary if unassigned or an empty dictionary if out of bounds.
 
 ### `int feature_id_at_cell(cell_id: int)`
 Gets the feature ID for a specific cell.
