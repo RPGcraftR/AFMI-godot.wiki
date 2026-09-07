@@ -3,8 +3,7 @@
 This is a complete function reference for the `AzgaarMap` resource.
 
 >[!NOTE]
->**Fail-safe dictionaries:** fail-safe dictionaries are returned in some cases where the given cell (or pixel) does not have the asked property assigned but the cell itself exists (For example, calling `river_at_pixel` on a land cell.). In such cases fail-safe dictionary `{"name" : false,"color":"#000000"}` will be returned. You can check the "name" property of the returned Dictionary to check if the cell is 
-has the asked value assigned.
+>**Fail-safe dictionaries:** fail-safe dictionaries are returned in cases where the given cell (or pixel) does not have the asked property assigned but the cell itself exists (For example, calling `river_at_pixel` on a land cell.). In such cases fail-safe dictionary `{"name" : false,"color":"#000000"}` will be returned. You can check the "name" property of the returned Dictionary to check if the cell has the asked value assigned.
 ---
 
 ## Convenience Functions
