@@ -74,6 +74,16 @@ Retrieves the feature dictionary corresponding to a specific pixel coordinate.
 * **Return:**
   * `Dictionary` - The feature details dictionary, or an empty dictionary if out of bounds.
 
+### `int height_at_pixel(pixel: Vector2i)`
+Retrieves the height value corresponding to a specific pixel coordinate. Mapped to [0,100]. This doesn't reduce precision in any way. The JSON export from FMG is already mapped to [0,100]. Likely due to generator limitations.
+
+* **Parameters:**
+  * `pixel`: `Vector2i` - The pixel coordinate on the map.
+* **Return:**
+  * `int` - The height value at given point, or -1 if out of bounds.
+
+---
+
 ---
 
 ## General & Coordinate Functions
