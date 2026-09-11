@@ -21,8 +21,8 @@ When an Azgaar's FMG update introduces breaking changes to the data model:
 - **`main` Branch**: Updated to support the new FMG data model. Support for older FMG exports will be dropped on this branch.
 - **Legacy Branches**: A dedicated branch named after the last supported FMG version (e.g: `v152.2`) is created to preserve support for older exports.
 
-> [!NOTE] Legacy Maintenance
-> Legacy branches are unmaintained and will not receive new features. Only bug fixes *may* be ported back.
+>[!NOTE] Legacy Maintenance
+>Legacy branches are unmaintained and will not receive new features. Only bug fixes *may* be ported back.
 
 ## Upon breaking changes from Godot
 
