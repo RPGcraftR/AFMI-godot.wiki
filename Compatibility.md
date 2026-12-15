@@ -10,7 +10,7 @@
 | Branch | Supported FMG Versions | Tested Godot Versions |
 | :--- | :--- | :--- |
 | `FMG-1.153.1` | **1.150.0 — 1.153.1** | **4.7.2** (Compatible with 4.7+)|
-| `main` | **1.154.0 — 1.159.0** (latest) | **4.7.2** (Compatible with 4.7+)|
+| `main` | **1.154.0 — 1.162.0** (latest) | **4.7.2** (Compatible with 4.7+)|
 
 ---
 
